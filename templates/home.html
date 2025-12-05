@@ -60,9 +60,10 @@
                 <!-- Tasks Column -->
                 <div class="col-md-7 col-lg-7 tasks-container">
                     <!-- List of all the tasks for the day -->
+                    {% for task in tasks %}
                     <div class="card m-1">
                         <div class="card-body">
-                            This is some Task
+                            {{ task.task }}
                             <span class="task-actions">
                                 <a href="#" class="btn btn-success btn-sm"><i class="fa fa-check"></i> Mark as Done</a>
                                 <a href="#" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></a>
@@ -70,6 +71,7 @@
                             </span>
                         </div>
                     </div>
+                    {% endfor %}
                 </div>
                 <!-- Completed Tasks Column -->
                 <div class="col-md-5 col-lg-5">
@@ -83,11 +85,12 @@
             <!-- To Do Form -->
             <div class="row">
                 <div class="col-md-6 col-lg-6 p-0 todo-form">
-                    <form method="post" action="">
+                    <form method="post" action="{% url 'addTask' %}">
                         {% csrf_token %}
                         <div class="form-group">
                             <span class="form-input-group">
                                 <input type="text"
+                                       name="task"
                                        class="form-control"
                                        placeholder="Add a task"
                                        name="task"
